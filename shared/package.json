@@ -1,0 +1,14 @@
+{
+  "name": "@turbo/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "tsx tests/run-tests.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2"
+  }
+}
