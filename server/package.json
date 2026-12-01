@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch src/index.ts",
-    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node20 --outfile=dist/index.js --packages=external --alias:@shared=../shared",
+    "build": "esbuild src/index.ts --bundle --platform=node --format=esm --target=node20 --outfile=dist/index.js --external:express --external:socket.io --external:@dimforge/rapier3d-compat",
     "start": "node dist/index.js",
     "typecheck": "tsc --noEmit -p .",
     "test": "tsx tests/multiplayer.test.ts"
