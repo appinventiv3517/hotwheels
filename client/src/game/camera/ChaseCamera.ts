@@ -58,7 +58,7 @@ export class ChaseCamera {
     this.up.addScaledVector(this.fwd, -this.up.dot(this.fwd)).normalize();
 
     const speedK = Math.min(1, Math.abs(target.speed) / 110);
-    const wantDist = p.dist * (1 + speedK * 0.32) + (target.boosting ? 1.5 : 0);
+    const wantDist = p.dist * (1 + speedK * 0.18) + (target.boosting ? 1.2 : 0);
     this.dist += (wantDist - this.dist) * (1 - Math.exp(-dt * 3));
     const desired = target.pos.clone().addScaledVector(this.fwd, -this.dist).addScaledVector(this.up, p.height + speedK * 0.6);
     // stiff along the track, softer laterally for a sense of speed

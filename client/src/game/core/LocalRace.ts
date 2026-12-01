@@ -63,6 +63,8 @@ export class LocalRace extends RaceView {
   private trackRecord = 0;
 
   constructor(world: TrackWorld, opts: LocalRaceOptions) {
+    const dbg = new URLSearchParams(location.search).get('debugLaps');
+    if (dbg && !opts.demo) opts = { ...opts, laps: Number(dbg) || 1 };
     const seed = (Date.now() & 0xffff) + 7;
     const { entrants, humanIdx } = makeEntrants(opts, seed);
     super(world, entrants, humanIdx, !!opts.demo);

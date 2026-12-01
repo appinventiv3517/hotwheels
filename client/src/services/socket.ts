@@ -18,7 +18,7 @@ export function myProfile(): PlayerProfilePayload {
 }
 
 type Ack = { ok: boolean; error?: string; code?: string };
-export function emitAck(ev: string, payload?: unknown, timeout = 6000): Promise<Ack> {
+export function emitAck(ev: string, payload?: unknown, timeout = 15000): Promise<Ack> {
   const s = getSocket();
   return new Promise((resolve) => {
     const t = setTimeout(() => resolve({ ok: false, error: 'Server did not respond. Is the multiplayer server running?' }), timeout);

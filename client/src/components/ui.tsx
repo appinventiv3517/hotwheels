@@ -73,7 +73,7 @@ export function BotBadge() {
 
 export function Logo({ size = 'lg' }: { size?: 'lg' | 'sm' }) {
   return (
-    <div className={`font-display italic leading-none select-none ${size === 'lg' ? 'text-5xl md:text-[64px] whitespace-nowrap' : 'text-3xl'}`}>
+    <div className={`font-display italic leading-none select-none ${size === 'lg' ? 'text-[44px] md:text-[52px] whitespace-nowrap' : 'text-3xl'}`}>
       <span className="shimmer-text drop-shadow-[0_6px_0_rgba(0,0,0,0.5)]">TURBO</span>
       <span className="text-white text-outline ml-3">TRACKS</span>
     </div>

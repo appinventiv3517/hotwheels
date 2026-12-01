@@ -8,7 +8,11 @@ export function initNetListeners() {
   if (attached) return;
   attached = true;
   const s = getSocket();
-  s.on(EV.ROOM_STATE, (st: RoomStatePayload) => useApp.getState().setRoom(st));
+  s.on(EV.ROOM_STATE, (st: RoomStatePayload) => {
+    const app = useApp.getState();
+    app.setRoom(st);
+    if (app.screen === 'multiplayer' || (app.screen === 'menu' && app.inviteCode)) { app.setInvite(null); app.go('lobby'); }
+  });
   s.on(EV.RACE_START, (p: RaceStartPayload) => useApp.getState().startNet(p));
   s.on(EV.ROOM_ERROR, (p: { error: string; kicked?: boolean }) => {
     const app = useApp.getState();

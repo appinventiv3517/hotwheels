@@ -101,7 +101,7 @@ function loft(pts: P[], halfLen: number, n: number, zFrom: number, zTo: number, 
   }
   for (let i = 0; i < nz; i++) for (let j = 0; j < nt; j++) {
     const a = i * (nt + 1) + j, b = a + nt + 1;
-    idx.push(a, b, a + 1, b, b + 1, a + 1);
+    idx.push(a, a + 1, b, b, a + 1, b + 1);
   }
   // end caps (fan)
   if (capEnds) {
@@ -112,7 +112,7 @@ function loft(pts: P[], halfLen: number, n: number, zFrom: number, zTo: number, 
       pos.push(cx / (nt + 1), cy / (nt + 1), cz / (nt + 1)); uv.push(ring ? 1 : 0, 0.5);
       for (let j = 0; j < nt; j++) {
         const a = ring * (nt + 1) + j;
-        if (flip) idx.push(c, a + 1, a); else idx.push(c, a, a + 1);
+        if (flip) idx.push(c, a, a + 1); else idx.push(c, a + 1, a);
       }
     }
   }

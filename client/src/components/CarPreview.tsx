@@ -21,7 +21,7 @@ export function CarPreview({ carId, custom, className = '', spin = true, cars }:
     const pm = new THREE.PMREMGenerator(renderer);
     scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
     const cam = new THREE.PerspectiveCamera(32, 1, 0.1, 200);
-    cam.position.set(8, 3.6, 9);
+    cam.position.set(6.2, 2.7, 7.2);
     cam.lookAt(0, 0.6, 0);
     const key = new THREE.DirectionalLight(0xffffff, 2.5); key.position.set(5, 10, 6); key.castShadow = true; scene.add(key);
     scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x332211, 0.8));
