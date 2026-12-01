@@ -32,7 +32,7 @@ export class ParticlePool {
         void main() {
           vA = alpha; vC = color;
           vec4 mv = modelViewMatrix * vec4(position, 1.0);
-          gl_PointSize = size * scale / max(0.1, -mv.z);
+          gl_PointSize = min(size * scale / max(0.1, -mv.z), 160.0);
           gl_Position = projectionMatrix * mv;
         }`,
       fragmentShader: `
@@ -50,7 +50,7 @@ export class ParticlePool {
     this.points.renderOrder = additive ? 5 : 4;
   }
 
-  setScale(viewportHeight: number) { (this.points.material as THREE.ShaderMaterial).uniforms.scale.value = viewportHeight * 0.9; }
+  setScale(viewportHeight: number) { (this.points.material as THREE.ShaderMaterial).uniforms.scale.value = viewportHeight * 0.55; }
 
   emit(p: THREE.Vector3, v: THREE.Vector3, o: { life: number; size: [number, number]; color: [THREE.Color, THREE.Color]; alpha?: number; gravity?: number; drag?: number }) {
     const i = this.next; this.next = (this.next + 1) % this.cap;

@@ -82,6 +82,7 @@ export class LocalRace extends RaceView {
         active: true, mode: opts.mode, net: false, laps: opts.laps, total: entrants.length, paused: false, notes: [],
         trackRecord: this.trackRecord, ghostDelta: null, phase: 'countdown',
       });
+      if (location.search.includes('autodrive')) this.sim.setAutopilot(humanIdx, true);
       if (opts.mode === 'timetrial') {
         this.ghost = loadRaw<Ghost>(ghostKey(opts.trackId));
         if (this.ghost?.frames?.length) {

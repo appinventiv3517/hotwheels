@@ -56,9 +56,9 @@ for (const def of TRACK_LIST) {
     }
     if (stunts.length) console.log('   stunts:', [...new Set(stunts)].slice(0, 6).join(' | '));
     check(res.entries.every((e) => !e.estimated), `${def.id}/${diff}: all 8 AI cars finished ${sim.settings.laps} laps`);
-    check(invertedSamples > 0, `${def.id}/${diff}: cars drove upside down through loops (${invertedSamples} samples)`);
+    if (getTrack(def).inverted.some((x) => x)) check(invertedSamples > 0, `${def.id}/${diff}: cars drove upside down through loops (${invertedSamples} samples)`);
     check(maxInvertedAlign > 0.95, `${def.id}/${diff}: car orientation followed track normal in inversions (min align ${maxInvertedAlign.toFixed(3)})`);
-    check((counts.jump ?? 0) > 0 && (counts.land ?? 0) > 0, `${def.id}/${diff}: jumps + landings happened`);
+    if (getTrack(def).sections.some((x) => x.kind === 'jump')) check((counts.jump ?? 0) > 0 && (counts.land ?? 0) > 0, `${def.id}/${diff}: jumps + landings happened`);
     check((counts.boostPad ?? 0) > 0, `${def.id}/${diff}: boosters triggered`);
   }
 }

@@ -89,7 +89,7 @@ export abstract class RaceView implements Controller {
       if (s.crashed) this.world.debris.carPose(i, s.pos, s.quat);
       if (s.magnet) magnets.push(s.pos);
       const near = s.pos.distanceToSquared(camPos) < 160 * 160;
-      v.update(dt, s, this.world.fx, this.time, near);
+      v.update(dt, s, this.world.fx, this.time, near, this.camera.position);
     });
     // start lights
     if (startTime < 0) setStartLights(this.world.visual.group, Math.max(0, Math.min(5, Math.floor((startTime + 3.5) / 0.6))));

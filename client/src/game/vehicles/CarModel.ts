@@ -298,7 +298,7 @@ export function buildCar(carId: CarId, c: CarCustomization, opts: { shadows?: bo
   const glass = new THREE.MeshPhysicalMaterial({ color: 0x0b1320, metalness: 0.2, roughness: 0.05, clearcoat: 1, transparent: true, opacity: 0.88, envMapIntensity: 1.6 });
   const dark = new THREE.MeshStandardMaterial({ color: 0x111216, roughness: 0.6, metalness: 0.3 });
   const chrome = new THREE.MeshStandardMaterial({ color: 0xe8ecf2, roughness: 0.12, metalness: 1 });
-  const headMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xdfeeff, emissiveIntensity: 2.2, roughness: 0.1 });
+  const headMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xdfeeff, emissiveIntensity: 1.3, roughness: 0.1 });
   const brakeMat = new THREE.MeshStandardMaterial({ color: 0x550000, emissive: 0xff1a1a, emissiveIntensity: 1.0, roughness: 0.3 });
   disposables.push(paint, accentPaint, roofPaint, glass, dark, chrome, headMat, brakeMat);
   const cast = opts.shadows !== false;

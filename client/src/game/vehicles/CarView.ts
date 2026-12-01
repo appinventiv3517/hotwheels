@@ -73,8 +73,8 @@ export class CarView {
     this.root.add(this.shadow);
     if (opts.showLabel && opts.name) {
       this.label = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTexture(opts.name, opts.bot ? 'BOT' : '', this.color), depthTest: true, transparent: true }));
-      this.label.scale.set(5.4, 2.0, 1);
-      this.label.position.y = 3.6;
+      this.label.scale.set(3.4, 1.27, 1);
+      this.label.position.y = 3.0;
       this.root.add(this.label);
     }
     if (opts.ghost) this.makeGhost();
@@ -92,10 +92,13 @@ export class CarView {
     this.shadow.visible = false;
   }
 
-  setLabelVisible(v: boolean) { if (this.label) this.label.visible = v; }
+  private labelOn = true;
+  setLabelVisible(v: boolean) { this.labelOn = v; if (this.label) this.label.visible = v; }
 
-  update(dt: number, s: CarVisual, fx: Effects | null, time: number, near: boolean) {
+  update(dt: number, s: CarVisual, fx: Effects | null, time: number, near: boolean, camPos?: THREE.Vector3) {
     this.root.position.copy(s.pos);
+    const camD = camPos ? camPos.distanceTo(s.pos) : 99;
+    if (this.label) this.label.visible = this.labelOn && camD > 16 && camD < 140;
     this.root.quaternion.copy(s.quat);
     // wheels
     this.wheelAngle += (s.speed * dt) / this.rig.dims.wheelR;
@@ -113,7 +116,7 @@ export class CarView {
     // lights
     this.rig.brakeMat.emissiveIntensity = s.braking ? 5 : 1.1;
     // invulnerability blink
-    this.root.visible = !(s.invuln && Math.floor(time * 12) % 2 === 0) || this.ghost;
+    this.root.visible = (!(s.invuln && Math.floor(time * 12) % 2 === 0) || this.ghost) && camD > 3.2;
     this.shadow.visible = s.grounded && !this.ghost;
     // nitro flames
     const flaming = s.nitro || s.turbo || s.boost;

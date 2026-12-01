@@ -3,9 +3,9 @@ import type { CameraMode } from '@turbo/shared';
 import { FLOOR_Y } from '@turbo/shared';
 
 const PRESETS: Record<CameraMode, { dist: number; height: number; fov: number; look: number }> = {
-  close: { dist: 7.5, height: 2.4, fov: 68, look: 1.4 },
-  standard: { dist: 10.5, height: 3.4, fov: 66, look: 1.6 },
-  wide: { dist: 15, height: 5.2, fov: 64, look: 2.0 },
+  close: { dist: 7.5, height: 2.8, fov: 68, look: 1.0 },
+  standard: { dist: 10, height: 4.0, fov: 66, look: 1.2 },
+  wide: { dist: 14, height: 5.6, fov: 64, look: 1.6 },
 };
 
 /**
@@ -65,7 +65,7 @@ export class ChaseCamera {
     this.pos.lerp(desired, 1 - Math.exp(-dt * 14));
     if (this.pos.y < FLOOR_Y + 1.2) this.pos.y = FLOOR_Y + 1.2;
 
-    this.lookTarget.copy(target.pos).addScaledVector(this.up, p.look).addScaledVector(this.fwd, 6 + speedK * 6);
+    this.lookTarget.copy(target.pos).addScaledVector(this.up, p.look).addScaledVector(this.fwd, 4 + speedK * 5);
     const cam = this.camera;
     cam.position.copy(this.pos);
     if (this.shake > 0) {
