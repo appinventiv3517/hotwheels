@@ -10,7 +10,7 @@ import type {
   CarState, CarInput, Entrant, RaceSettings, SimEvent, Standing, RaceResults, RaceResultEntry, PowerupType,
 } from '../types';
 import { EMPTY_INPUT } from '../types';
-import { createCar, stepCar, raceProgress, type CarContext, endDrift, syncGroundPose } from './car';
+import { createCar, stepCar, raceProgress, type CarContext, endDrift, syncGroundPose, cloneCar } from './car';
 import { AIDriver, type AIWorld } from '../ai/driver';
 import { SimpleCollisionProvider, type CollisionProvider, type ItemState } from './collision';
 
@@ -121,7 +121,16 @@ export class RaceSim {
       if (c < this.lastCount && c >= 0) { this.lastCount = c; }
       if (this.time >= 0) { this.phase = 'racing'; this.time = 0; this.events.push({ type: 'go' }); }
     }
-    if (this.phase === 'finished') return;
+    if (this.phase === 'finished') {
+      // victory laps: everyone is on autopilot, no more race logic
+      for (let i = 0; i < this.cars.length; i++) {
+        const car = this.cars[i];
+        if (!this.bots.has(i)) this.setAutopilot(i, true);
+        const inp = this.runAI ? this.bots.get(i)!.decide(car, this.specs[i], this.aiWorld(i)) : (inputs[i] ?? EMPTY_INPUT);
+        stepCar(car, { ...inp, usePowerup: false }, this.ctx(i), DT);
+      }
+      return;
+    }
     for (let i = 0; i < this.cars.length; i++) {
       const car = this.cars[i];
       const ctx = this.ctx(i);
@@ -334,6 +343,10 @@ export class RaceSim {
   /** All humans finished: simulate the bots to the line without rendering. */
   fastForward(maxSeconds = 150) {
     const saved = this.events;
+    // remember where everyone physically is so the visuals don't jump after the results are computed
+    const poses = this.cars.map((c) => cloneCar(c));
+    const savedTime = this.time, savedTick = this.tick;
+    const savedItems = { p: [...this.items.pickups], b: [...this.items.bolts], o: [...this.items.obstacles] };
     const limit = this.time + maxSeconds;
     while (this.phase === 'racing' && this.time < limit && !this.cars.every((c) => c.finished)) {
       this.events = [];
@@ -354,6 +367,14 @@ export class RaceSim {
     }
     this.events = saved;
     this.closeRace();
+    const keep: (keyof CarState)[] = ['lapsDone', 'nextCp', 'lapStart', 'lastLap', 'bestLap', 'lapTimes', 'finished', 'finishTime', 'estimated', 'driftScore', 'stuntScore', 'boostTime', 'overtakes'];
+    this.cars.forEach((c, i) => {
+      const result: Partial<CarState> = {};
+      for (const k of keep) (result as Record<string, unknown>)[k] = c[k];
+      Object.assign(c, poses[i], result);
+    });
+    this.time = savedTime; this.tick = savedTick;
+    this.items.pickups = savedItems.p; this.items.bolts = savedItems.b; this.items.obstacles = savedItems.o;
   }
 
   /** Close the race: unfinished cars get an estimated time from their remaining distance. */
