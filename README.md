@@ -120,6 +120,13 @@ Gamepad: RT/A accelerate, LT brake, stick steer, X/RB drift, B/LB nitro, Y power
 
 ## Deployment
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/appinventiv3517/hotwheels)
+
+- **Render (one click):** the button above reads `render.yaml` (free web service, Node 22,
+  `npm ci && npm run build`, `npm start`, health check `/api/health`).
+- **Fly.io:** `fly launch --copy-config --now` (uses `Dockerfile` + `fly.toml`).
+- **Any Docker host:** `docker build -t turbo-tracks . && docker run -p 3001:3001 turbo-tracks`.
+
 The server is a single Node process that serves the static client and the Socket.IO endpoint, so
 any Node host works (Render, Railway, Fly.io, a VPS, Docker):
 
